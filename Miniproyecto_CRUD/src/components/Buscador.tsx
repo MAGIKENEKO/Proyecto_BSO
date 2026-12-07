@@ -2,11 +2,12 @@ import { useState } from "react";
 import type { ChangeEvent } from "react";
 
 interface BuscadorProps {
+  valorInicial?: string;
   onBuscar: (texto: string) => void;
 }
 
-export function Buscador({ onBuscar }: BuscadorProps) {
-  const [texto, setTexto] = useState("");
+export function Buscador({ valorInicial = "", onBuscar }: BuscadorProps) {
+  const [texto, setTexto] = useState(valorInicial);
 
   function alEscribir(e: ChangeEvent<HTMLInputElement>) {
     const valor = e.target.value;

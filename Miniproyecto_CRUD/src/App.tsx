@@ -29,7 +29,9 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [
     const [error, setError] = useState<string | null>(null);
     const [recargar, setRecargar] = useState(0);
 
-    const [busqueda, setBusqueda] = useState("");
+    const [busqueda, setBusqueda] = useState<string>(
+      () => localStorage.getItem("busquedaBSO") ?? ""
+    );
     const [busquedaDebounced, setBusquedaDebounced] = useState<string>(
       () => localStorage.getItem("busquedaBSO") ?? ""
     );
@@ -147,7 +149,7 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [
       <main>
         <h1>AppBSO</h1>
         <div>
-          <Buscador onBuscar={setBusqueda} />
+          <Buscador valorInicial={busqueda} onBuscar={setBusqueda} />
           <Boton variante="primary" icono="➕" onClick={abrirCrear}>
             Nueva BSO
           </Boton>

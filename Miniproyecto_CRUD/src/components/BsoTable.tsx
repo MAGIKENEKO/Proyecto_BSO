@@ -17,10 +17,11 @@ export function BSOTable({ bsoS, onEditar, onBorrar }: BSOTableProps) {
           <th>Canción</th>
           <th>Película / Serie</th>
           <th>Artista / Compositor</th>
-          <th>Año</th>
+          <th>Tipo</th>
           <th>Género</th>
           <th>Valoración</th>
-          <th>¿Creada para la película?</th>
+          <th>¿Original?</th>
+          <th>Comentario</th>
           <th></th>
         </tr>
       </thead>

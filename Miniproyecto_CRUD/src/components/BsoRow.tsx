@@ -16,10 +16,11 @@ export function BSORow({ bso, indice, onEditar, onBorrar }: BSORowProps) {
       <td>{bso.cancion}</td>
       <td>{bso.pelicula}</td>
       <td>{bso.artista}</td>
-      <td>{bso.anio}</td>
+      <td>{bso.tipo === "serie" ? "Serie" : "Película"}</td>
       <td>{bso.genero}</td>
       <td>{bso.puntuacion}</td>
       <td>{bso.isOriginal ? "Sí" : "No"}</td>
+      <td>{bso.comentario}</td>
       <td>
         <Boton variante="primary" tamano="sm" onClick={() => onEditar(bso.id)}>
           Editar

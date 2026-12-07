@@ -11,12 +11,12 @@ export function BSOCard({ bso, onEditar, onBorrar }: BSOCardProps) {
   return (
     <article>
       <h3>{bso.cancion}</h3>
-      <p>Película / Serie: {bso.pelicula}</p>
-      <span>{bso.artista}</span>
-      <span>{bso.anio}</span>
-      <span>{bso.genero}</span>
-      <span>★ {bso.puntuacion.toFixed(1)}</span>
-      <span>{bso.isOriginal ? "Si" : "No"}</span>
+      <p>{bso.tipo === "serie" ? "Serie" : "Película"}: {bso.pelicula}</p>
+      <p>Artista: {bso.artista}</p>
+      <p>Género: {bso.genero}</p>
+      <p>★ {bso.puntuacion.toFixed(1)}</p>
+      <p>Original: {bso.isOriginal ? "Sí" : "No"}</p>
+      {bso.comentario && <p>{bso.comentario}</p>}
       <div>
         <Boton variante="primary" tamano="sm" onClick={() => onEditar(bso)}>
           Editar

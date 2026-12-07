@@ -1,11 +1,13 @@
 DOMINIO: Bandas sonoras (BSO) de películas y series
 
-CAMPOS Y TIPOS
+CAMPOS, TIPOS Y CONTROLES
 id: number (lo asigna json-server)
-cancion: string (obligatorio)
-pelicula: string (obligatorio, película o serie)
-artista: string (obligatorio, artista o compositor)
-anio: number (entero >= 1888)
-genero: string (se elige en un select)
-puntuacion: number (0-10, admite decimales)
-isOriginal: boolean (radio Sí/No: ¿creada para la película?)
+cancion: string - input de texto (obligatorio)
+pelicula: string - input de texto (obligatorio, título de la película o serie)
+artista: string - input de texto (obligatorio, artista o compositor)
+tipo: "pelicula" | "serie" - radio (obligatorio)
+genero: string - select (obligatorio: Banda sonora original, Pop, Rock, Electrónica,
+        Clásica / Orquestal, Hip-Hop / Rap, Jazz / Soul)
+puntuacion: number - input numérico (0-10, admite decimales)
+isOriginal: boolean - checkbox (¿creada originalmente para la película o serie?)
+comentario: string - textarea (opcional, máximo 300 caracteres)
