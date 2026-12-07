@@ -1,9 +1,6 @@
-import type { CSSProperties } from "react";
 import type { BSO } from "../tipos.ts";
-import { colorDeGenero } from "../colorGenero.ts";
 import { Boton } from "./Boton.tsx";
 
-const TD: CSSProperties = { textAlign: "left", padding: "0.5rem 0.75rem" };
 
 interface BSORowProps {
   bso: BSO;

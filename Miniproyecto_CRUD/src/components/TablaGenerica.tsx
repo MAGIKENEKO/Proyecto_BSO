@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 export interface Columna<T> {
   key: keyof T | string;
@@ -20,7 +20,7 @@ export function TablaGenerica<T extends Record<string, any>>({datos,columnas, ke
   }
 
   return (
-    <table style={{ width: "100%", borderCollapse: "collapse" }}>
+    <table>
       <thead>
         <tr>
           {columnas.map((col) => (

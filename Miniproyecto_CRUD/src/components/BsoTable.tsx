@@ -1,16 +1,14 @@
-import type { CSSProperties } from "react";
 import type { BSO } from "../tipos.ts";
 import { BSORow } from "./BsoRow.tsx";
 
-const TH: CSSProperties = { textAlign: "left", padding: "0.5rem 0.75rem" };
 
-interface PeliculaTableProps {
+interface BSOTableProps {
   bsoS: BSO[];
   onEditar: (bso: BSO) => void;
   onBorrar: (id: number) => void;
 }
 
-export function BSOTable({ bsoS, onEditar, onBorrar }: PeliculaTableProps) {
+export function BSOTable({ bsoS, onEditar, onBorrar }: BSOTableProps) {
   return (
     <table>
       <thead>

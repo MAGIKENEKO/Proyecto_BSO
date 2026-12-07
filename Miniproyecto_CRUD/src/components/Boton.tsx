@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 type Variante = "primary" | "secondary" | "danger" | "exito" | "ghost";
 type Tamano = "sm" | "md" | "lg";
@@ -11,7 +11,7 @@ interface BotonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   cargando?: boolean;
 }
 
-export function Boton({children, variante = "primary", tamano = "md", icono, cargando = false, disabled, type = "button", style, ...props}: BotonProps) {
+export function Boton({children, variante = "primary", tamano = "md", icono, cargando = false, disabled, type = "button", ...props}: BotonProps) {
   return (
     <button
       type={type}

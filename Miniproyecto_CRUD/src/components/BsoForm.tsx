@@ -103,7 +103,7 @@ export function BSOForm({ inicial = {}, guardando = false, onGuardar, onCancelar
       </label>
       {errores.cancion && <p>{errores.cancion}</p>}
       <label>
-        Título pelicula / serie
+        Título película / serie
         <input name="pelicula" value={valores.pelicula} onChange={handleChange} />
       </label>
       {errores.pelicula && <p>{errores.pelicula}</p>}

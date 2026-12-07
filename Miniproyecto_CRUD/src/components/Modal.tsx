@@ -47,7 +47,7 @@ export function Modal({ abierto, titulo, onCerrar, children, tamano = "md" }: Mo
       />
       <div>
         <div>
-          <h2 style={{ marginTop: 0 }}>{titulo}</h2>
+          <h2>{titulo}</h2>
           <button type="button" onClick={onCerrar} aria-label="Cerrar">
             X
           </button>

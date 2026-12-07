@@ -16,7 +16,7 @@
       "pelicula": "Titanic",
       "artista": "Céline Dion",
       "anio": 1997,
-      "genero": "Pop / Balada",
+      "genero": "Pop",
       "puntuacion": 9.5,
       "isOriginal": true
     },
@@ -36,7 +36,7 @@
       "pelicula": "Interstellar",
       "artista": "Hans Zimmer",
       "anio": 2014,
-      "genero": "Instrumental / Sci-Fi",
+      "genero": "Banda sonora original",
       "puntuacion": 10,
       "isOriginal": true
     },
@@ -46,7 +46,7 @@
       "pelicula": "Reservoir Dogs",
       "artista": "Stealers Wheel",
       "anio": 1992,
-      "genero": "Folk Rock",
+      "genero": "Rock",
       "puntuacion": 9,
       "isOriginal": false
     },
@@ -66,7 +66,7 @@
       "pelicula": "Stranger Things",
       "artista": "Kate Bush",
       "anio": 2022,
-      "genero": "Synth-pop",
+      "genero": "Electrónica",
       "puntuacion": 9,
       "isOriginal": false
     },
@@ -76,7 +76,7 @@
       "pelicula": "Skyfall (007)",
       "artista": "Adele",
       "anio": 2012,
-      "genero": "Pop / Orquestal",
+      "genero": "Pop",
       "puntuacion": 9,
       "isOriginal": true
     },
@@ -86,7 +86,7 @@
       "pelicula": "Ghost",
       "artista": "The Righteous Brothers",
       "anio": 1990,
-      "genero": "Soul / Balada",
+      "genero": "Jazz / Soul",
       "puntuacion": 8.5,
       "isOriginal": false
     },
@@ -96,7 +96,7 @@
       "pelicula": "Ha nacido una estrella",
       "artista": "Lady Gaga & Bradley Cooper",
       "anio": 2018,
-      "genero": "Country Rock / Pop",
+      "genero": "Pop",
       "puntuacion": 9,
       "isOriginal": true
     },
@@ -106,7 +106,7 @@
       "pelicula": "Pulp Fiction",
       "artista": "Dick Dale",
       "anio": 1994,
-      "genero": "Surf Rock",
+      "genero": "Rock",
       "puntuacion": 9.5,
       "isOriginal": false
     },

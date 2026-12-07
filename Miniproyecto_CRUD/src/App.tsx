@@ -21,11 +21,7 @@ interface ResumenGenero {
 const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [
   { key: "genero", titulo: "Género", render: (fila) => fila.genero.toUpperCase() },
   { key: "total", titulo: "Núm.BSO" },
-  { key: "media", titulo: "Valoracion media", render: (fila) => fila.media > 9 ? (
-        <span style={{ color: "green" , fontWeight: "bold" }}>{fila.media.toFixed(2)}</span>
-      ) : (
-        fila.media.toFixed(1)
-      )}];
+  { key: "media", titulo: "Valoracion media", render: (fila) => fila.media > 9 ? fila.media.toFixed(2) : fila.media.toFixed(1) }];
 
   function App() {
     const [bso, setBso] = useState<BSO[]>([]);
@@ -35,7 +31,7 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [
 
     const [busqueda, setBusqueda] = useState("");
     const [busquedaDebounced, setBusquedaDebounced] = useState<string>(
-      () => localStorage.getItem("busquedaPeliculas") ?? ""
+      () => localStorage.getItem("busquedaBSO") ?? ""
     );
     const timerRef = useRef<number | null>(null);
 
@@ -78,13 +74,18 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [
     }, [busqueda]);
 
     useEffect(() => {
-      localStorage.setItem("busquedaPeliculas", busquedaDebounced);
+      localStorage.setItem("busquedaBSO", busquedaDebounced);
     }, [busquedaDebounced]);
 
     const visibles = useMemo(() =>
         bso.filter((p) => {
           const texto = busquedaDebounced.toLowerCase();
-          return p.cancion.toLowerCase().includes(texto) || p.genero.toLowerCase().includes(texto);
+          return (
+            p.cancion.toLowerCase().includes(texto) ||
+            p.pelicula.toLowerCase().includes(texto) ||
+            p.artista.toLowerCase().includes(texto) ||
+            p.genero.toLowerCase().includes(texto)
+          );
         }),
       [bso, busquedaDebounced]
     );
@@ -143,7 +144,7 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [
     };
 
     return (
-      <main style={{ fontFamily: "sans-serif", padding: "1rem" }}>
+      <main>
         <h1>AppBSO</h1>
         <div>
           <Buscador onBuscar={setBusqueda} />
@@ -170,21 +171,15 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [
         {cargando ? (
           <Spinner />
         ) : visibles.length === 0 ? (
-          <p>No hay películas que coincidan con «{busqueda}».</p>
+          <p>No hay BSO que coincidan con «{busqueda}».</p>
         ) : vista === "tabla" ? (
           <BSOTable bsoS={visibles} onEditar={abrirEditar} onBorrar={borrar} />
         ) : (
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
-              gap: "1rem",
-            }}
-          >
-            {visibles.map((pelicula) => (
+          <div>
+            {visibles.map((item) => (
               <BSOCard
-                key={pelicula.id}
-                bso={pelicula}
+                key={item.id}
+                bso={item}
                 onEditar={abrirEditar}
                 onBorrar={borrar}
               />
@@ -197,7 +192,7 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [
 
         <Modal
           abierto={modalAbierto}
-          titulo={enEdicion ? "Editar película" : "Nueva película"}
+          titulo={enEdicion ? "Editar BSO" : "Nueva BSO"}
           onCerrar={cerrarModal}
         >
           <BSOForm

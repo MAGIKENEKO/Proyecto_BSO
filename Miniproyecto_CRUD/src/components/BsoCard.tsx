@@ -1,28 +1,17 @@
-import type { CSSProperties } from "react";
 import type { BSO } from "../tipos.ts";
-import { colorDeGenero } from "../colorGenero.ts";
 import { Boton } from "./Boton.tsx";
-
-const CAJA: CSSProperties = {
-  border: "1px solid #d1d5db",
-  borderRadius: "8px",
-  padding: "0.75rem 1rem",
-  display: "flex",
-  flexDirection: "column",
-  gap: "0.35rem",
-};
 
 interface BSOCardProps {
   bso: BSO;
-  onEditar: (pelicula: BSO) => void;
+  onEditar: (bso: BSO) => void;
   onBorrar: (id: number) => void;
 }
 
 export function BSOCard({ bso, onEditar, onBorrar }: BSOCardProps) {
   return (
-    <article style={CAJA}>
+    <article>
       <h3>{bso.cancion}</h3>
-      <p>Pelicula / Serie : {bso.pelicula}</p>
+      <p>Película / Serie: {bso.pelicula}</p>
       <span>{bso.artista}</span>
       <span>{bso.anio}</span>
       <span>{bso.genero}</span>
