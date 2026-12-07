@@ -1,4 +1,3 @@
-//JMM - Inicio Nuevo con respecto a 15
 import type { CSSProperties } from "react";
 import type { BSO } from "../tipos.ts";
 import { colorDeGenero } from "../colorGenero.ts";
@@ -19,7 +18,6 @@ interface BSOCardProps {
   onBorrar: (id: number) => void;
 }
 
-// Tarjeta de película: la misma ficha que la tabla, pero apilada — §16.6
 export function BSOCard({ bso, onEditar, onBorrar }: BSOCardProps) {
   return (
     <article style={CAJA}>
@@ -42,4 +40,3 @@ export function BSOCard({ bso, onEditar, onBorrar }: BSOCardProps) {
   );
 }
 
-//JMM - Fin Nuevo con respecto a 15

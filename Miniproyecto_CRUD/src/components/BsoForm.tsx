@@ -5,16 +5,12 @@ import { Boton } from "./Boton.tsx";
 
 interface BSOFormProps {
   inicial?: Partial<BSO>;
-//JMM - Nuevo con respecto a 15 — ya sin modo: el padre decide (botón siempre "Guardar")
-  //modo: "crear" | "editar";
-//JMM - Fin Nuevo con respecto a 15 ------------------------------------------------------
+
   guardando?: boolean;
   onCancelar: () => void;
   onGuardar: (datos: Omit<BSO, "id">) => void;
 }
 
-// El estado del formulario es un objeto: los campos numéricos se guardan como
-// string (para poder escribir en el input) y se convierten al enviar.
 type BSOFormValores = {
   cancion: string;
   pelicula: string;
@@ -37,7 +33,6 @@ const GENEROS = [
 
 type ErroresForm = Partial<Record<keyof BSOFormValores, string>>;
 
-// PeliculaForm controlado con validación — §15.6, §16.1.2 y §16.3
 export function BSOForm({ inicial = {}, guardando = false, onGuardar, onCancelar }: BSOFormProps) {
   const [valores, setValores] = useState<BSOFormValores>(() => ({
     cancion: inicial.cancion ?? "",
@@ -52,7 +47,6 @@ export function BSOForm({ inicial = {}, guardando = false, onGuardar, onCancelar
   }));
   const [errores, setErrores] = useState<ErroresForm>({});
 
-  // Un solo handler para todos los campos: el `name` del control identifica el campo
   function handleChange(e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
     const { name, value } = e.target;
     setValores(v => ({ ...v, [name]: value }));
@@ -79,7 +73,7 @@ export function BSOForm({ inicial = {}, guardando = false, onGuardar, onCancelar
     }
     return nuevosErrores;
   }
-  
+
   function enviar(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const errs = validar(valores);
@@ -96,10 +90,9 @@ export function BSOForm({ inicial = {}, guardando = false, onGuardar, onCancelar
       isOriginal: valores.isOriginal === "true",
     });
 
-    //JMM - Nuevo con respecto a 15 — reinicio del formulario al enviar
     setValores({ cancion: "", pelicula: "", artista: "", anio: "",genero: "", puntuacion: "", isOriginal: "false" });
     setErrores({});
-    //JMM - Fin Nuevo con respecto a 15----------------------------------------
+
   }
 
   return (
@@ -127,11 +120,7 @@ export function BSOForm({ inicial = {}, guardando = false, onGuardar, onCancelar
       <label>
         Género
         <select name="genero" value={valores.genero} onChange={handleChange}>
-          
-          {/* JMM - Nuevo con respecto a 15 — opción vacía*/}
           <option value="">Selecciona un género...</option>
-          {/* JMM - Fin Nuevo con respecto a 15 */}
-          
           {GENEROS.map((g) => (
             <option key={g} value={g}>
               {g.toUpperCase()}
@@ -168,7 +157,7 @@ export function BSOForm({ inicial = {}, guardando = false, onGuardar, onCancelar
           No
         </label>
       </fieldset>
-      {/* JMM - Inicio Nuevo con respecto a 15 ------------------------------------*/}
+
       <div>
         <Boton type="submit" variante="exito" cargando={guardando}>
           {guardando ? "Guardando…" : "Guardar"}
@@ -177,7 +166,6 @@ export function BSOForm({ inicial = {}, guardando = false, onGuardar, onCancelar
           Cancelar
         </Boton>
       </div>
-      {/* JMM - Fin Nuevo con respecto a 15 -----------------------------------------*/}
     </form>
   );
 }

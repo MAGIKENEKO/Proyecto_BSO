@@ -1,4 +1,3 @@
-//JMM - Inicio Nuevo con respecto a 15
 import { useState } from "react";
 import type { ChangeEvent } from "react";
 
@@ -6,7 +5,6 @@ interface BuscadorProps {
   onBuscar: (texto: string) => void;
 }
 
-// Buscador con input controlado — §16.1.1
 export function Buscador({ onBuscar }: BuscadorProps) {
   const [texto, setTexto] = useState("");
 
@@ -24,4 +22,3 @@ export function Buscador({ onBuscar }: BuscadorProps) {
   );
 }
 
-//JMM - Fin Nuevo con respecto a 15

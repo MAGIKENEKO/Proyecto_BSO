@@ -1,27 +1,24 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-//JMM - Inicio Nuevo con respecto a 15--------------------------------------
 import { Buscador } from "./components/Buscador.tsx";
 import { Boton } from "./components/Boton.tsx";
-import { Modal } from "./components/Modal.tsx"; //Incluye cambios
+import { Modal } from "./components/Modal.tsx";
 import { BSOCard } from "./components/BsoCard.tsx";
-import { BSOForm } from "./components/BsoForm.tsx"; //Incluye cambios
+import { BSOForm } from "./components/BsoForm.tsx";
 import { BSOTable } from "./components/BsoTable.tsx";
 import { Spinner } from "./components/Spinner.tsx";
 import { TablaGenerica } from "./components/TablaGenerica.tsx";
 import type { Columna } from "./components/TablaGenerica.tsx";
-//JMM - Fin Nuevo con respecto a 15--------------------------------------
 
 import { api } from "./api.ts";
 import type { BSO, NuevaBSO } from "./tipos.ts";
 
-//JMM - Inicio Nuevo con respecto a 15--------------------------------------
-interface ResumenGenero { //Definimos la FILA
+interface ResumenGenero {
   genero: string;
   total: number;
   media: number;
 }
-const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [ //render determina CÓMO se pinta una celda. Probar a cambiar!
+const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [
   { key: "genero", titulo: "Género", render: (fila) => fila.genero.toUpperCase() },
   { key: "total", titulo: "Núm.BSO" },
   { key: "media", titulo: "Valoracion media", render: (fila) => fila.media > 9 ? (
@@ -29,7 +26,6 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [ //render determina CÓMO se
       ) : (
         fila.media.toFixed(1)
       )}];
-  //JMM - Fin Nuevo con respecto a 15--------------------------------------
 
   function App() {
     const [bso, setBso] = useState<BSO[]>([]);
@@ -45,21 +41,17 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [ //render determina CÓMO se
 
     const [modalAbierto, setModalAbierto] = useState(false);
     const [guardando, setGuardando] = useState(false);
-    const [enEdicion, setEnEdicion] = useState<BSO | null>(null); // null = crear
+    const [enEdicion, setEnEdicion] = useState<BSO | null>(null);
 
-    //JMM - Inicio Nuevo con respecto a 15--------------------------------------------------
-    // Vista del listado: "tabla" (por defecto) o "tarjetas"
     const [vista, setVista] = useState<"tabla" | "tarjetas">("tabla");
-    //JMM - Fin Nuevo con respecto a 15--------------------------------------------------
-
 
     useEffect(() => {
       const controller = new AbortController();
 
       async function cargar() {
-         //JMM - Inicio Nuevo con respecto a 15--------------------------------------------------
-        setCargando(true); //Si comentamos vemos el Spinner. O si reestructuramos esta función, dado que se ha decidido que funcione dando Error si no puede ver los datos
-         //JMM - Inicio Nuevo con respecto a 15--------------------------------------------------
+
+        setCargando(true);
+
         setError(null);
         try {
           const datos = await api.listar(controller.signal);
@@ -89,9 +81,6 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [ //render determina CÓMO se
       localStorage.setItem("busquedaPeliculas", busquedaDebounced);
     }, [busquedaDebounced]);
 
-    //JMM - Inicio Nuevo con respecto a 15--------------------------------------------------
-    // Estado derivado: filtro por título o género (Buscador avisa con onBuscar)
-    // Ahora también busca por Género
     const visibles = useMemo(() =>
         bso.filter((p) => {
           const texto = busquedaDebounced.toLowerCase();
@@ -99,11 +88,7 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [ //render determina CÓMO se
         }),
       [bso, busquedaDebounced]
     );
-    //JMM - Fin Nuevo con respecto a 15--------------------------------------------------
 
-    //JMM - Inicio Nuevo con respecto a 15--------------------------------------------------
-    // Usamos un Memo para guardar un Map de peliculas por género, y calcular, para cada uno,
-    //  el total de películas y la puntuación media 
     const resumen = useMemo<ResumenGenero[]>(() => {
       const porGenero = new Map<string, number[]>();
       for (const p of bso) {
@@ -111,12 +96,11 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [ //render determina CÓMO se
         notas.push(p.puntuacion);
         porGenero.set(p.genero, notas);
       }
-      //Expandimos/Dispersamos/Separamos con spread, y recorremos con map.
-      return [...porGenero.entries()].map(([genero, notas]) => ({genero,total: notas.length, 
+
+      return [...porGenero.entries()].map(([genero, notas]) => ({genero,total: notas.length,
         media: notas.reduce((a, b) => a + b, 0) / notas.length,
       }));
     }, [bso]);
-    //JMM - Fin Nuevo con respecto a 15--------------------------------------------------
 
     const abrirCrear = () => {
       setEnEdicion(null);
@@ -162,10 +146,6 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [ //render determina CÓMO se
       <main style={{ fontFamily: "sans-serif", padding: "1rem" }}>
         <h1>AppBSO</h1>
         <div>
-          {/* JMM - Inicio Nuevo con respecto a 15 ------------------------------------------
-          -Al Buscador se le pasa setBusqueda
-          -Los Botones se instancian con tipo, icono y función.
-          */}
           <Buscador onBuscar={setBusqueda} />
           <Boton variante="primary" icono="➕" onClick={abrirCrear}>
             Nueva BSO
@@ -183,12 +163,10 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [ //render determina CÓMO se
           >
             &nbsp;Tarjetas
           </Boton>
-          {/* JMM - Fin Nuevo con respecto a 15 ------------------------------------------------*/}
         </div>
 
         {error && <p>Error: {error}</p>}
 
-        {/* JMM - Inicio Nuevo con respecto a 15 --------------------------------------------------*/}
         {cargando ? (
           <Spinner />
         ) : visibles.length === 0 ? (
@@ -213,12 +191,9 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [ //render determina CÓMO se
             ))}
           </div>
         )}
-        {/* JMM - Fin Nuevo con respecto a 15 --------------------------------------------------------*/}
 
-        {/* JMM - Inicio Nuevo con respecto a 15 ------------------------------------------------------*/}
         <h2>Resumen por género</h2>
         <TablaGenerica datos={resumen} columnas={COLUMNAS_RESUMEN} keyExtractor={(fila) => fila.genero} />
-        {/* JMM - Fin Nuevo con respecto a 15 ----------------------------------------------------------*/}
 
         <Modal
           abierto={modalAbierto}
@@ -226,8 +201,6 @@ const COLUMNAS_RESUMEN: Columna<ResumenGenero>[] = [ //render determina CÓMO se
           onCerrar={cerrarModal}
         >
           <BSOForm
-            // key={enEdicion?.id ?? "nueva"}. Es la versión anterior era vital, 
-            // ahora no porque al estar en otro componente sea actualiza de distinta forma
             inicial={enEdicion ?? undefined}
             guardando={guardando}
             onGuardar={guardar}

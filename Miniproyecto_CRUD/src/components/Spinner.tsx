@@ -1,12 +1,7 @@
-//JMM - Inicio Nuevo con respecto a 15
-
-//role="status" es un rol ARIA (Accessible Rich Internet Applications) que indica a las tecnologías de asistencia 
-// (como los lectores de pantalla) que el contenido de ese elemento es una región en vivo (live region) de tipo estado.
 interface SpinnerProps {
   texto?: string;
 }
 
-// Renderizado condicional: loading — §12.1.3
 export function Spinner({ texto = "Cargando..." }: SpinnerProps) {
   return(
   <div role="status">
@@ -16,4 +11,3 @@ export function Spinner({ texto = "Cargando..." }: SpinnerProps) {
   );
 }
 
-//JMM - Fin Nuevo con respecto a 15

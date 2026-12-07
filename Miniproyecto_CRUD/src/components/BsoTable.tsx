@@ -1,9 +1,7 @@
-//JMM - Inicio Nuevo con respecto a 15
 import type { CSSProperties } from "react";
 import type { BSO } from "../tipos.ts";
 import { BSORow } from "./BsoRow.tsx";
 
-// Cabecera alineada con las celdas (th va centrado por defecto: descuadra con td)
 const TH: CSSProperties = { textAlign: "left", padding: "0.5rem 0.75rem" };
 
 interface PeliculaTableProps {
@@ -12,7 +10,6 @@ interface PeliculaTableProps {
   onBorrar: (id: number) => void;
 }
 
-// Renderizado de listas con key: PeliculaTable — §13.8
 export function BSOTable({ bsoS, onEditar, onBorrar }: PeliculaTableProps) {
   return (
     <table>
@@ -44,4 +41,3 @@ export function BSOTable({ bsoS, onEditar, onBorrar }: PeliculaTableProps) {
   );
 }
 
-//JMM - Fin Nuevo con respecto a 15

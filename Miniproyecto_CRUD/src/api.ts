@@ -1,4 +1,3 @@
-// Cliente api: GET, POST, PUT y DELETE — §15.1.1
 import type { BSO, NuevaBSO } from "./tipos.ts";
 
 const URL_BSO = "http://localhost:3000/BSO";

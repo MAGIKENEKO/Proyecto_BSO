@@ -1,4 +1,3 @@
-//JMM - Inicio Nuevo con respecto a 15
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from "react";
 
 type Variante = "primary" | "secondary" | "danger" | "exito" | "ghost";
@@ -12,8 +11,6 @@ interface BotonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   cargando?: boolean;
 }
 
-
-// Botón personalizado: extends ButtonHTMLAttributes — §16.3
 export function Boton({children, variante = "primary", tamano = "md", icono, cargando = false, disabled, type = "button", style, ...props}: BotonProps) {
   return (
     <button
@@ -27,4 +24,3 @@ export function Boton({children, variante = "primary", tamano = "md", icono, car
   );
 }
 
-//JMM - Fin Nuevo con respecto a 15

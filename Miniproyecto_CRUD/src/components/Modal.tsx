@@ -1,38 +1,31 @@
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
-//JMM - Inicio Nuevo con respecto a 15----------------------------------------
 type Tamano = "sm" | "md" | "lg";
-//JMM - Fin Nuevo con respecto a 15-------------------------------------------
 
 interface ModalProps {
   abierto: boolean;
   titulo: string;
   onCerrar: () => void;
   children: ReactNode;
-  //JMM - Inicio Nuevo con respecto a 15-----------------------------------------
+
   tamano?: Tamano;
-  //JMM - Fin Nuevo con respecto a 15---------------------------------------------
+
 }
 
-
-
-//JMM - Inicio Nuevo con respecto a 15----------------------------------------------
 export function Modal({ abierto, titulo, onCerrar, children, tamano = "md" }: ModalProps) {
-//JMM - Fin Nuevo con respecto a 15------------------------------------------------
+
   const overlayRef = useRef<HTMLDivElement | null>(null);
 
-  // Cleanup: restaura el scroll del body al cerrar o desmontar
   useEffect(() => {
     if (!abierto) return;
     const overflowAnterior = document.body.style.overflow;
-    //document.body.style.overflow = "hidden";
+
     return () => {
       document.body.style.overflow = overflowAnterior;
     };
   }, [abierto]);
 
-  // Escape (§15.5): cierra el modal; el listener se limpia al desmontar
   useEffect(() => {
     if (!abierto) return;
     function teclaEsc(e: KeyboardEvent) {
@@ -46,7 +39,6 @@ export function Modal({ abierto, titulo, onCerrar, children, tamano = "md" }: Mo
 
   return (
     <div>
-      {/* overlayRef (§15.5): solo se cierra si el clic cae sobre el overlay, no sobre el panel */}
       <div
         ref={overlayRef}
         onClick={(e) => {
@@ -54,14 +46,13 @@ export function Modal({ abierto, titulo, onCerrar, children, tamano = "md" }: Mo
         }}
       />
       <div>
-        {/* JMM - Inicio Nuevo con respecto a 15 ------------------------------------------------*/}
         <div>
           <h2 style={{ marginTop: 0 }}>{titulo}</h2>
           <button type="button" onClick={onCerrar} aria-label="Cerrar">
             X
           </button>
         </div>
-        {/* JMM - Fin Nuevo con respecto a 15 ----------------------------------------------------*/}
+
         {children}
       </div>
     </div>
