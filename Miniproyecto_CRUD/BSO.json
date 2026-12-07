@@ -1,0 +1,124 @@
+{
+  "BSO": [
+    {
+      "id": 1,
+      "cancion": "Eye of the Tiger",
+      "pelicula": "Rocky III",
+      "artista": "Survivor",
+      "anio": 1982,
+      "genero": "Rock",
+      "puntuacion": 10,
+      "isOriginal": true
+    },
+    {
+      "id": 2,
+      "cancion": "My Heart Will Go On",
+      "pelicula": "Titanic",
+      "artista": "Céline Dion",
+      "anio": 1997,
+      "genero": "Pop / Balada",
+      "puntuacion": 9.5,
+      "isOriginal": true
+    },
+    {
+      "id": 3,
+      "cancion": "Bohemian Rhapsody",
+      "pelicula": "Wayne's World",
+      "artista": "Queen",
+      "anio": 1992,
+      "genero": "Rock",
+      "puntuacion": 10,
+      "isOriginal": false
+    },
+    {
+      "id": 4,
+      "cancion": "Cornfield Chase",
+      "pelicula": "Interstellar",
+      "artista": "Hans Zimmer",
+      "anio": 2014,
+      "genero": "Instrumental / Sci-Fi",
+      "puntuacion": 10,
+      "isOriginal": true
+    },
+    {
+      "id": 5,
+      "cancion": "Stuck in the Middle with You",
+      "pelicula": "Reservoir Dogs",
+      "artista": "Stealers Wheel",
+      "anio": 1992,
+      "genero": "Folk Rock",
+      "puntuacion": 9,
+      "isOriginal": false
+    },
+    {
+      "id": 6,
+      "cancion": "Lose Yourself",
+      "pelicula": "8 Millas",
+      "artista": "Eminem",
+      "anio": 2002,
+      "genero": "Hip-Hop / Rap",
+      "puntuacion": 9.5,
+      "isOriginal": true
+    },
+    {
+      "id": 7,
+      "cancion": "Running Up That Hill",
+      "pelicula": "Stranger Things",
+      "artista": "Kate Bush",
+      "anio": 2022,
+      "genero": "Synth-pop",
+      "puntuacion": 9,
+      "isOriginal": false
+    },
+    {
+      "id": 8,
+      "cancion": "Skyfall",
+      "pelicula": "Skyfall (007)",
+      "artista": "Adele",
+      "anio": 2012,
+      "genero": "Pop / Orquestal",
+      "puntuacion": 9,
+      "isOriginal": true
+    },
+    {
+      "id": 9,
+      "cancion": "Unchained Melody",
+      "pelicula": "Ghost",
+      "artista": "The Righteous Brothers",
+      "anio": 1990,
+      "genero": "Soul / Balada",
+      "puntuacion": 8.5,
+      "isOriginal": false
+    },
+    {
+      "id": 10,
+      "cancion": "Shallow",
+      "pelicula": "Ha nacido una estrella",
+      "artista": "Lady Gaga & Bradley Cooper",
+      "anio": 2018,
+      "genero": "Country Rock / Pop",
+      "puntuacion": 9,
+      "isOriginal": true
+    },
+    {
+      "id": 11,
+      "cancion": "Misirlou",
+      "pelicula": "Pulp Fiction",
+      "artista": "Dick Dale",
+      "anio": 1994,
+      "genero": "Surf Rock",
+      "puntuacion": 9.5,
+      "isOriginal": false
+    },
+    {
+      "cancion": "Prueba",
+      "pelicula": "Prueba",
+      "artista": "Prueba",
+      "anio": 2007,
+      "genero": "Pop",
+      "puntuacion": 1,
+      "isOriginal": true,
+      "id": 12
+    }
+  ]
+}

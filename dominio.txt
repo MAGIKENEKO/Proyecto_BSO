@@ -1,0 +1,11 @@
+DOMINIO: Bandas sonoras (BSO) de películas y series
+
+CAMPOS Y TIPOS
+id: number (lo asigna json-server)
+cancion: string (obligatorio)
+pelicula: string (obligatorio, película o serie)
+artista: string (obligatorio, artista o compositor)
+anio: number (entero >= 1888)
+genero: string (se elige en un select)
+puntuacion: number (0-10, admite decimales)
+isOriginal: boolean (radio Sí/No: ¿creada para la película?)
