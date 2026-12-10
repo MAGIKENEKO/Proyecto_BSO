@@ -1,4 +1,5 @@
 import type { BSO } from "../tipos.ts";
+import { BadgeGenero } from "./BadgeGenero.tsx";
 import { Boton } from "./Boton.tsx";
 
 
@@ -11,23 +12,32 @@ interface BSORowProps {
 
 export function BSORow({ bso, indice, onEditar, onBorrar }: BSORowProps) {
   return (
-    <tr>
-      <td>{indice + 1}</td>
-      <td>{bso.cancion}</td>
-      <td>{bso.pelicula}</td>
-      <td>{bso.artista}</td>
-      <td>{bso.tipo === "serie" ? "Serie" : "Película"}</td>
-      <td>{bso.genero}</td>
-      <td>{bso.puntuacion}</td>
-      <td>{bso.isOriginal ? "Sí" : "No"}</td>
-      <td>{bso.comentario}</td>
-      <td>
-        <Boton variante="primary" tamano="sm" onClick={() => onEditar(bso.id)}>
-          Editar
-        </Boton>{" "}
-        <Boton variante="danger" tamano="sm" onClick={() => onBorrar(bso.id)}>
-          Borrar
-        </Boton>
+    <tr className="border-t border-slate-200 transition-colors hover:bg-fondo">
+      <td className="px-4 py-2">{indice + 1}</td>
+      {/* R12 - Negrita solo en el nombre de la canción */}
+      <td className="px-4 py-2 font-bold">{bso.cancion}</td>
+      <td className="px-4 py-2">{bso.pelicula}</td>
+      <td className="px-4 py-2">{bso.artista}</td>
+      <td className="whitespace-nowrap px-4 py-2">
+        {bso.tipo === "serie" ? "📺 Serie" : "🎬 Película"}
+      </td>
+      {/* R15 - Género como badge */}
+      <td className="px-4 py-2">
+        <BadgeGenero genero={bso.genero} />
+      </td>
+      <td className="whitespace-nowrap px-4 py-2">★ {bso.puntuacion.toFixed(1)}</td>
+      <td className="px-4 py-2">{bso.isOriginal ? "Sí" : "No"}</td>
+      <td className="min-w-48 px-4 py-2 text-sm text-slate-500">{bso.comentario}</td>
+      <td className="px-4 py-2">
+        {/* R5 + R10 - Editar secundario, Borrar peligroso; icono y tooltip en ambos */}
+        <div className="flex gap-2">
+          <Boton variante="secondary" icono="✏️" title="Editar esta BSO" onClick={() => onEditar(bso.id)}>
+            Editar
+          </Boton>
+          <Boton variante="danger" icono="🗑️" title="Borrar esta BSO" onClick={() => onBorrar(bso.id)}>
+            Borrar
+          </Boton>
+        </div>
       </td>
     </tr>
   );

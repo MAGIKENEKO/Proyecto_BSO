@@ -16,30 +16,35 @@ interface TablaProps<T> {
 
 export function TablaGenerica<T extends Record<string, any>>({datos,columnas, keyExtractor}: TablaProps<T>) {
   if (datos.length === 0) {
-    return <div >No hay datos disponibles</div>;
+    return <p className="text-sm text-slate-500">No hay datos disponibles</p>;
   }
 
+  // R8 - Scroll horizontal en pantallas estrechas / R11 - Tabla en blanco
   return (
-    <table>
-      <thead>
-        <tr>
-          {columnas.map((col) => (
-            <th key={String(col.key)}>{col.titulo}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {datos.map((item) => (
-          <tr key={keyExtractor(item)}>
+    <div className="overflow-x-auto rounded-xl bg-superficie shadow-sm">
+      <table className="w-full text-left">
+        <thead className="bg-violet-50">
+          <tr>
             {columnas.map((col) => (
-              <td key={String(col.key)}>
-                {col.render ? col.render(item) : String(item[col.key as keyof T] ?? "")}
-              </td>
+              // R9 - scope="col" en las cabeceras
+              <th key={String(col.key)} scope="col" className="whitespace-nowrap px-4 py-2 font-bold">
+                {col.titulo}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {datos.map((item) => (
+            <tr key={keyExtractor(item)} className="border-t border-slate-200">
+              {columnas.map((col) => (
+                <td key={String(col.key)} className="px-4 py-2">
+                  {col.render ? col.render(item) : String(item[col.key as keyof T] ?? "")}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
-

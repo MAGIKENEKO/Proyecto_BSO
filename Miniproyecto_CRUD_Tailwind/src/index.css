@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* R11 - Paleta de color clave de la aplicación */
+@theme {
+  --color-fondo: #f8fafc;
+  --color-superficie: #ffffff;
+  --color-texto: #1e293b;
+  --color-acento: #7c3aed;
+  --color-acento-oscuro: #6d28d9;
+}
+
+@layer base {
+  /* R11 + R12 - Fondo, color de texto y una única fuente sans-serif */
+  body {
+    @apply bg-fondo text-texto font-sans text-base;
+  }
+
+  /* R9 - Foco de teclado grueso y visible en color de acento */
+  :focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+}
