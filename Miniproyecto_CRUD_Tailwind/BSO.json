@@ -1,0 +1,125 @@
+{
+  "BSO": [
+    {
+      "id": 1,
+      "cancion": "Eye of the Tiger",
+      "pelicula": "Rocky III",
+      "artista": "Survivor",
+      "tipo": "pelicula",
+      "genero": "Rock",
+      "puntuacion": 10,
+      "isOriginal": true,
+      "comentario": "Himno de entrenamiento compuesto a petición de Stallone."
+    },
+    {
+      "id": 2,
+      "cancion": "My Heart Will Go On",
+      "pelicula": "Titanic",
+      "artista": "Céline Dion",
+      "tipo": "pelicula",
+      "genero": "Pop",
+      "puntuacion": 9.5,
+      "isOriginal": true,
+      "comentario": "Ganó el Óscar a la mejor canción original."
+    },
+    {
+      "id": 3,
+      "cancion": "Bohemian Rhapsody",
+      "pelicula": "Wayne's World",
+      "artista": "Queen",
+      "tipo": "pelicula",
+      "genero": "Rock",
+      "puntuacion": 10,
+      "isOriginal": false,
+      "comentario": "La escena del coche la devolvió a las listas en 1992."
+    },
+    {
+      "id": 4,
+      "cancion": "Cornfield Chase",
+      "pelicula": "Interstellar",
+      "artista": "Hans Zimmer",
+      "tipo": "pelicula",
+      "genero": "Banda sonora original",
+      "puntuacion": 10,
+      "isOriginal": true,
+      "comentario": "Pieza de órgano de Hans Zimmer para la escena de los maizales."
+    },
+    {
+      "id": 5,
+      "cancion": "Stuck in the Middle with You",
+      "pelicula": "Reservoir Dogs",
+      "artista": "Stealers Wheel",
+      "tipo": "pelicula",
+      "genero": "Rock",
+      "puntuacion": 9,
+      "isOriginal": false,
+      "comentario": "Acompaña una de las escenas más recordadas de Tarantino."
+    },
+    {
+      "id": 6,
+      "cancion": "Lose Yourself",
+      "pelicula": "8 Millas",
+      "artista": "Eminem",
+      "tipo": "pelicula",
+      "genero": "Hip-Hop / Rap",
+      "puntuacion": 9.5,
+      "isOriginal": true,
+      "comentario": "Primer tema de rap en ganar el Óscar a la mejor canción."
+    },
+    {
+      "id": 7,
+      "cancion": "Running Up That Hill",
+      "pelicula": "Stranger Things",
+      "artista": "Kate Bush",
+      "tipo": "serie",
+      "genero": "Electrónica",
+      "puntuacion": 9,
+      "isOriginal": false,
+      "comentario": "Llegó al número uno 37 años después gracias a la cuarta temporada."
+    },
+    {
+      "id": 8,
+      "cancion": "Skyfall",
+      "pelicula": "Skyfall (007)",
+      "artista": "Adele",
+      "tipo": "pelicula",
+      "genero": "Pop",
+      "puntuacion": 9,
+      "isOriginal": true,
+      "comentario": "Tema de la película de James Bond, ganador del Óscar."
+    },
+    {
+      "id": 9,
+      "cancion": "Unchained Melody",
+      "pelicula": "Ghost",
+      "artista": "The Righteous Brothers",
+      "tipo": "pelicula",
+      "genero": "Jazz / Soul",
+      "puntuacion": 8.5,
+      "isOriginal": false,
+      "comentario": "Inseparable de la escena del torno de alfarero."
+    },
+    {
+      "id": 10,
+      "cancion": "Shallow",
+      "pelicula": "Ha nacido una estrella",
+      "artista": "Lady Gaga & Bradley Cooper",
+      "tipo": "pelicula",
+      "genero": "Pop",
+      "puntuacion": 9,
+      "isOriginal": true,
+      "comentario": "Ganó el Óscar y el Grammy a la mejor canción."
+    },
+    {
+      "cancion": "Misirlou",
+      "pelicula": "Pulp Fiction",
+      "artista": "Dick Dale",
+      "tipo": "pelicula",
+      "genero": "Rock",
+      "puntuacion": 9.5,
+      "isOriginal": false,
+      "comentario": "Suena en los créditos iniciales.",
+      "id": 11
+    }
+  ]
+}
