@@ -3,8 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "api": "json-server --port 3000 --watch BSO.json",
-    "dev": "vite",
+    "dev": "node scripts/start-dev.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },
@@ -17,6 +16,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.0",
+    "concurrently": "^9.1.0",
     "json-server": "^0.17.4",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.7.0",
